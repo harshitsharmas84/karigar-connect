@@ -1,0 +1,186 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(255, 248, 245, 0.9); /* Surface with opacity */
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-nav);
+  transition: all var(--transition-base);
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 1rem var(--space-margin-mobile);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 1rem var(--space-margin-desktop);
+  }
+}
+
+.logo {
+  font-size: var(--fs-headline-md);
+  font-weight: var(--fw-headline-md);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.desktopNav {
+  display: none;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .desktopNav {
+    display: flex;
+  }
+}
+
+.navLink {
+  font-size: var(--fs-label-lg);
+  font-weight: var(--fw-label-lg);
+  color: var(--color-on-surface-variant);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.navLink:hover {
+  color: var(--color-primary);
+  background-color: var(--color-surface-container-high);
+}
+
+.navLink.active {
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+  border-radius: 0;
+  padding-bottom: 4px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.postJobBtn {
+  display: none;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--fs-label-lg);
+  font-weight: var(--fw-label-lg);
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+}
+
+@media (min-width: 768px) {
+  .postJobBtn {
+    display: block;
+  }
+}
+
+.postJobBtn:hover {
+  background-color: var(--color-primary-container);
+  transform: translateY(-1px);
+}
+
+.postJobBtn:active {
+  transform: translateY(0);
+}
+
+.authLink {
+  display: none;
+  font-size: var(--fs-label-lg);
+  font-weight: var(--fw-label-lg);
+  color: var(--color-on-surface-variant);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.authLink:hover {
+  color: var(--color-primary);
+  background-color: var(--color-surface-container-high);
+}
+
+.signUpBtn {
+  display: none;
+  background-color: transparent;
+  color: var(--color-primary);
+  font-size: var(--fs-label-lg);
+  font-weight: var(--fw-label-lg);
+  padding: 11px 23px; /* 1px less than postJobBtn due to border */
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-primary);
+  transition: all var(--transition-fast);
+}
+
+.signUpBtn:hover {
+  background-color: var(--color-primary-fixed);
+}
+
+@media (min-width: 768px) {
+  .postJobBtn, .authLink, .signUpBtn {
+    display: block;
+  }
+}
+
+.mobileMenuBtn {
+  display: block;
+  color: var(--color-on-surface);
+  padding: 4px;
+}
+
+@media (min-width: 768px) {
+  .mobileMenuBtn {
+    display: none;
+  }
+}
+
+.bottomNav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 12px 16px 24px;
+  background-color: var(--color-surface);
+  box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.05);
+  z-index: 50;
+  border-top-left-radius: var(--radius-xl);
+  border-top-right-radius: var(--radius-xl);
+}
+
+@media (min-width: 768px) {
+  .bottomNav {
+    display: none;
+  }
+}
+
+.bottomNavLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-on-surface-variant);
+  transition: all var(--transition-fast);
+}
+
+.bottomNavLink:hover, .bottomNavLink.active {
+  color: var(--color-primary);
+}
+
+.bottomNavLink span.material-symbols-outlined {
+  margin-bottom: 4px;
+}
